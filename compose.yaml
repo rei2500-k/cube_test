@@ -1,0 +1,26 @@
+services:
+  cube:
+    image: cubejs/cube
+    ports:
+      - "4000:4000"
+    environment:
+      CUBEJS_DEV_MODE: true
+      CUBEJS_DB_TYPE: postgres
+      CUBEJS_DB_HOST: db
+      CUBEJS_DB_PORT: 5432
+      CUBEJS_DB_NAME: postgres
+      CUBEJS_DB_USER: postgres
+      CUBEJS_DB_PASS: postgres
+    depends_on:
+      - db
+    volumes:
+      - ./cube/conf:/cube/conf
+    tty: true
+
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
